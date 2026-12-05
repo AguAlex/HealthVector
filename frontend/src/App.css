@@ -2,6 +2,91 @@
   min-height: 100vh;
 }
 
+.disclaimer-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 9px 16px;
+  background: #fff4c4;
+  color: #1c1917;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid #d6b25a;
+}
+
+.auth-page > .disclaimer-banner {
+  grid-column: 1 / -1;
+}
+
+.page-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.header-icon-button.MuiIconButton-root {
+  position: relative;
+}
+
+.due-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: #9a3412;
+  color: #fff7ed;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.side-effects-toggle {
+  margin: 8px 0 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #1f4d3d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.side-effects-text {
+  margin: 8px 0 0;
+  color: #33403a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.schedule-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.schedule-dose.is-due .schedule-dose-card {
+  border-color: #d6b25a;
+  background: #fff9e8;
+}
+
+@media (max-width: 375px) {
+  .page-title-actions,
+  .schedule-summary-actions {
+    width: 100%;
+  }
+
+  .page-title-actions .MuiButton-root,
+  .schedule-summary-actions .MuiButton-root {
+    flex: 1 1 auto;
+  }
+}
+
 .main-header {
   height: 74px;
   padding: 0 42px 0 35px;
@@ -535,6 +620,136 @@
   margin-top: 20px;
 }
 
+.adherence-calendar {
+  margin-top: 20px;
+  padding: 20px 21px 18px;
+}
+
+.calendar-heading {
+  gap: 12px;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-nav strong {
+  min-width: 148px;
+  text-align: center;
+  color: #34443b;
+  font: 700 13px 'Manrope', sans-serif;
+}
+
+.calendar-copy {
+  margin: 0 0 12px;
+  color: #87928c;
+  font-size: 12px;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-bottom: 14px;
+  color: #7a877f;
+  font-size: 11px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.legend-dot.complete {
+  background: #5c9d79;
+}
+
+.legend-dot.incomplete {
+  background: #d0957c;
+}
+
+.legend-dot.empty {
+  background: #d7ddd8;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-weekdays span {
+  color: #8b968f;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-grid {
+  margin-top: 8px;
+}
+
+.calendar-grid.is-loading {
+  opacity: 0.55;
+}
+
+.calendar-day {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border: 1px solid #edf0ed;
+  border-radius: 10px;
+  background: #fbfcfb;
+  color: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.calendar-day.is-today {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px #68a283;
+}
+
+.calendar-day.outside {
+  opacity: 0.38;
+}
+
+.calendar-day.complete {
+  background: #e9f4ef;
+  border-color: #cfe4d8;
+}
+
+.calendar-day.incomplete {
+  background: #fff0e8;
+  border-color: #f0d8cc;
+}
+
+.calendar-day-number {
+  color: #46554c;
+  font: 700 12px 'Manrope', sans-serif;
+}
+
+.calendar-day-mark {
+  align-self: flex-end;
+  color: #5c9d79;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calendar-day.incomplete .calendar-day-mark {
+  color: #ba8069;
+}
+
 .panel {
   border: 1px solid #edf0ed;
   border-radius: 13px;
@@ -751,8 +966,8 @@
 .medical-disclaimer,
 .schedule-footnote {
   margin-top: 17px;
-  color: #9aa39d;
-  font-size: 10px;
+  color: #3f4c45;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -822,6 +1037,71 @@
   padding: 24px clamp(17px, 3vw, 30px);
 }
 
+.proposal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0 22px;
+}
+
+.proposal-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #dce8df;
+  border-radius: 14px;
+  background: #f7fbf8;
+}
+
+.proposal-card.is-selected {
+  border-color: #6aa37c;
+  background: #eef7f0;
+}
+
+.proposal-card strong {
+  color: #31463a;
+  font-size: 14px;
+}
+
+.proposal-card span,
+.proposal-card li {
+  color: #66756c;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.proposal-card ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.custom-hours {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #e4ece6;
+}
+
+.custom-hours-drug {
+  display: grid;
+  gap: 8px;
+}
+
+.custom-hours-drug > div:first-child {
+  display: grid;
+  gap: 2px;
+}
+
+.custom-hours-drug strong {
+  color: #31463a;
+  font-size: 13px;
+}
+
+.custom-hours-drug span {
+  color: #7a8a80;
+  font-size: 11px;
+}
+
 .schedule-date-row {
   display: flex;
   justify-content: space-between;
@@ -854,7 +1134,7 @@
 
 .schedule-dose {
   display: grid;
-  grid-template-columns: 78px 19px minmax(0, 1fr);
+  grid-template-columns: 108px 19px minmax(0, 1fr);
   gap: 12px;
   min-height: 117px;
 }
@@ -864,6 +1144,56 @@
   color: #728078;
   font-size: 12px;
   font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.schedule-time-edit {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.schedule-time-ampm {
+  display: block;
+  color: #4d5f54;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.schedule-time-edit input[type='time'] {
+  width: 108px;
+  margin: 0;
+  padding: 4px 2px;
+  border: 1px solid #edf0ed;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.schedule-time-edit .MuiButton-root {
+  min-width: 0;
+  min-height: 22px;
+  padding: 0 4px;
+  font-size: 9px;
+}
+
+.schedule-time-edit input[type='time']:focus {
+  outline: 2px solid #6f9c7d;
+  outline-offset: 1px;
 }
 
 .schedule-timeline {
@@ -1222,6 +1552,23 @@
   font: 700 20px 'Manrope', sans-serif;
 }
 
+.dialog-mode-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dialog-mode-toggle .MuiButton-root {
+  text-transform: none;
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
 .medication-form.MuiDialogContent-root {
   display: grid;
   gap: 16px;
@@ -1264,10 +1611,43 @@
   gap: 9px;
 }
 
+.dosing-block {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  background: #fbfdfb;
+}
+
 .dose-time-row {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.dose-time-row > span {
+  min-width: 58px;
+  color: #5f6d64;
+  font-size: 12px;
+}
+
+.dose-time-row input[type='time'] {
+  flex: 1;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #d5e0d8;
+  border-radius: 10px;
+  background: #fff;
+  color: #243028;
+  font: inherit;
+}
+
+.medication-dosing-summary {
+  margin: 0 0 8px;
+  color: #66756c;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .dose-time-row .MuiIconButton-root {
@@ -1564,6 +1944,11 @@
   font-weight: 700;
 }
 
+.chat-messages .suggestion-list {
+  max-width: 85%;
+  margin: 0 0 8px 39px;
+}
+
 .chat-message-content p {
   margin: 5px 0 0;
   color: #5a685f;
@@ -1576,8 +1961,8 @@
 .chat-source {
   display: block;
   margin-top: 8px;
-  color: #96a198;
-  font-size: 9px;
+  color: #3f4c45;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -2072,6 +2457,21 @@
     margin-top: 13px;
   }
 
+  .adherence-calendar {
+    margin-top: 13px;
+    padding: 17px 14px;
+  }
+
+  .calendar-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calendar-day {
+    min-height: 46px;
+    padding: 5px 6px;
+  }
+
   .today-panel,
   .next-dose-panel {
     padding: 17px 14px;
@@ -2101,8 +2501,12 @@
   }
 
   .schedule-dose {
-    grid-template-columns: 51px 13px minmax(0, 1fr);
+    grid-template-columns: 86px 13px minmax(0, 1fr);
     gap: 7px;
+  }
+
+  .schedule-time-edit input[type='time'] {
+    width: 86px;
   }
 
   .schedule-dose-card {
@@ -2152,6 +2556,22 @@
   .medication-form.MuiDialogContent-root {
     padding: 10px 18px 16px !important;
   }
+}
+
+html[data-theme='dark'] .disclaimer-banner {
+  background: #5c4308;
+  color: #fff8d6;
+  border-bottom-color: #c9a227;
+}
+
+html[data-theme='dark'] .side-effects-toggle {
+  color: #b7e0c6;
+}
+
+html[data-theme='dark'] .side-effects-text,
+html[data-theme='dark'] .chat-message-content small,
+html[data-theme='dark'] .chat-source {
+  color: #d5e2d8;
 }
 
 html[data-theme='dark'] {
@@ -2332,11 +2752,60 @@ html[data-theme='dark'] .next-dose-panel {
   background: #202b25;
 }
 
+html[data-theme='dark'] .calendar-nav strong,
+html[data-theme='dark'] .calendar-day-number {
+  color: #d5e4d9;
+}
+
+html[data-theme='dark'] .calendar-copy,
+html[data-theme='dark'] .calendar-legend,
+html[data-theme='dark'] .calendar-weekdays span {
+  color: #8fa198;
+}
+
+html[data-theme='dark'] .calendar-day {
+  border-color: #2b3a31;
+  background: #17231d;
+}
+
+html[data-theme='dark'] .calendar-day.complete {
+  background: #20382a;
+  border-color: #2f5340;
+}
+
+html[data-theme='dark'] .calendar-day.incomplete {
+  background: #3c2d27;
+  border-color: #5a3d32;
+}
+
+html[data-theme='dark'] .legend-dot.empty {
+  background: #3a4a40;
+}
+
 html[data-theme='dark'] .caught-up-illustration,
 html[data-theme='dark'] .empty-icon,
 html[data-theme='dark'] .schedule-dose-icon {
   color: #a4d5b5;
   background: #263d2e;
+}
+
+html[data-theme='dark'] .proposal-card {
+  background: #1c2b22;
+  border-color: #34483a;
+}
+
+html[data-theme='dark'] .proposal-card.is-selected {
+  background: #24382c;
+  border-color: #5f9a72;
+}
+
+html[data-theme='dark'] .proposal-card strong,
+html[data-theme='dark'] .custom-hours-drug strong {
+  color: #e0ebe3;
+}
+
+html[data-theme='dark'] .custom-hours {
+  border-top-color: #34483a;
 }
 
 html[data-theme='dark'] .schedule-summary {
@@ -2363,8 +2832,15 @@ html[data-theme='dark'] .medication-card-footer {
 }
 
 html[data-theme='dark'] .schedule-dose-time,
+html[data-theme='dark'] .schedule-time-ampm,
 html[data-theme='dark'] .date-stepper .MuiIconButton-root,
 html[data-theme='dark'] .medication-card-actions .MuiIconButton-root {
+  color: #a4b4a9;
+}
+
+html[data-theme='dark'] .schedule-time-edit input[type='time'] {
+  border-color: #2b3a31;
+  background: #17231d;
   color: #a4b4a9;
 }
 
@@ -2416,6 +2892,22 @@ html[data-theme='dark'] .add-medication-card {
 
 html[data-theme='dark'] .add-medication-card:hover {
   background: #1f3326;
+}
+
+html[data-theme='dark'] .dosing-block {
+  background: #1c2b22;
+  border-color: #34483a;
+}
+
+html[data-theme='dark'] .dose-time-row > span,
+html[data-theme='dark'] .medication-dosing-summary {
+  color: #9aaca0;
+}
+
+html[data-theme='dark'] .dose-time-row input[type='time'] {
+  background: #15211b;
+  border-color: #34483a;
+  color: #e2ebe5;
 }
 
 html[data-theme='dark'] .catalog-guide {

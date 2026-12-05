@@ -6,37 +6,46 @@ import {
   ScienceOutlined,
 } from '@mui/icons-material'
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton } from '@mui/material'
-import type { Medication } from '../types'
+import type { CustomLeafletInput, LeafletCatalogItem, Medication, MedicationDosing } from '../types'
 import MedicationDialog from '../components/MedicationDialog'
 
 type Props = {
   medications: Medication[]
-  onSave: (drugName: string) => Promise<void>
+  catalog: LeafletCatalogItem[]
+  onSave: (drugName: string, dosing?: MedicationDosing) => Promise<void>
+  onSaveCustom: (input: CustomLeafletInput) => Promise<void>
   onRemove: (medication: Medication) => Promise<void>
   onCheckInteractions: () => void
+  onReset: () => Promise<void>
   interactionWarning: string
   checkingInteractions: boolean
 }
 
 export default function MedicationsPage({
   medications,
+  catalog,
   onSave,
+  onSaveCustom,
   onRemove,
   onCheckInteractions,
+  onReset,
   interactionWarning,
   checkingInteractions,
 }: Props) {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [dialogMode, setDialogMode] = useState<'catalog' | 'custom'>('catalog')
   const [removalTarget, setRemovalTarget] = useState<Medication>()
   const [removalError, setRemovalError] = useState('')
   const [removing, setRemoving] = useState(false)
+  const [expandedId, setExpandedId] = useState<string>()
 
-  const openNew = () => {
+  const openNew = (mode: 'catalog' | 'custom' = 'catalog') => {
+    setDialogMode(mode)
     setDialogOpen(true)
   }
 
-  const save = async (drugName: string) => {
-    await onSave(drugName)
+  const save = async (drugName: string, dosing?: MedicationDosing) => {
+    await onSave(drugName, dosing)
   }
 
   const confirmRemoval = async () => {
@@ -59,9 +68,13 @@ export default function MedicationsPage({
         <div>
           <div className="eyebrow">YOUR PERSONAL MEDICATION LIST</div>
           <h1>Medications</h1>
-          <p>View and remove medications saved in your account.</p>
+          <p>Add a catalog name or your own leaflet, then set doses per day, times, and amount.</p>
         </div>
-        <Button variant="contained" startIcon={<AddRounded />} onClick={openNew}>Add medication</Button>
+        <div className="page-title-actions">
+          <Button color="inherit" onClick={() => void onReset()}>Reset</Button>
+          <Button color="inherit" variant="outlined" onClick={() => openNew('custom')}>Add with leaflet</Button>
+          <Button variant="contained" startIcon={<AddRounded />} onClick={() => openNew('catalog')}>Add medication</Button>
+        </div>
       </section>
 
       {interactionWarning && <div className="inline-notice warning-notice"><strong>Interaction notice</strong><span>{interactionWarning}</span></div>}
@@ -91,6 +104,27 @@ export default function MedicationsPage({
               <div className="medication-card-content">
                 <span className="eyebrow">MEDICATION</span>
                 <h2>{medication.drug_name}</h2>
+                {medication.dosing?.doses_per_day ? (
+                  <p className="medication-dosing-summary">
+                    {medication.dosing.doses_per_day}× daily
+                    {medication.dosing.quantity ? ` · ${medication.dosing.quantity}` : ''}
+                    {' · '}
+                    {medication.dosing.doses_per_day === 1
+                      ? 'every 24h'
+                      : `every ${medication.dosing.interval_hours}h`}
+                  </p>
+                ) : null}
+                <button
+                  className="side-effects-toggle"
+                  onClick={() => setExpandedId((current) => current === medication.id ? undefined : medication.id)}
+                >
+                  {expandedId === medication.id ? 'Hide side effects' : 'Show side effects'}
+                </button>
+                {expandedId === medication.id && (
+                  <p className="side-effects-text">
+                    {medication.side_effects || 'No side-effect details are stored for this leaflet.'}
+                  </p>
+                )}
                 <div className="medication-card-footer">
                   <div className="medication-card-actions">
                     <IconButton
@@ -108,10 +142,10 @@ export default function MedicationsPage({
               </div>
             </article>
           ))}
-          <button className="add-medication-card" onClick={openNew}>
+          <button className="add-medication-card" onClick={() => openNew('catalog')}>
             <span className="add-medication-circle"><AddRounded /></span>
             <strong>Add another medication</strong>
-            <span>Add a name recognized by the backend</span>
+            <span>From the catalog, or with your own leaflet</span>
           </button>
         </section>
       ) : (
@@ -119,19 +153,25 @@ export default function MedicationsPage({
           <div className="empty-state">
             <div className="empty-icon"><MedicationOutlined /></div>
             <strong>Your medication list is a blank slate</strong>
-            <p>Add medication names that have a matching leaflet in the backend.</p>
-            <Button variant="contained" startIcon={<AddRounded />} onClick={openNew}>Add your first medication</Button>
+            <p>Add a catalog medication, or paste a leaflet and set how many times a day you take it.</p>
+            <div className="empty-actions">
+              <Button variant="contained" startIcon={<AddRounded />} onClick={() => openNew('catalog')}>Add your first medication</Button>
+              <Button color="inherit" onClick={() => openNew('custom')}>Add with leaflet</Button>
+            </div>
           </div>
         </section>
       )}
       <div className="medical-disclaimer">
-        <span>ⓘ</span> The current backend stores medication names only. Follow your prescription or package directions.
+        <span>ⓘ</span> Follow your prescription or package directions.
       </div>
       <MedicationDialog
-        key={String(dialogOpen)}
+        key={`${dialogOpen}-${dialogMode}`}
         open={dialogOpen}
+        initialMode={dialogMode}
         onClose={() => setDialogOpen(false)}
+        catalog={catalog}
         onSave={save}
+        onSaveCustom={onSaveCustom}
       />
       <Dialog
         open={Boolean(removalTarget)}
