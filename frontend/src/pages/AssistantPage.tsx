@@ -124,6 +124,12 @@ export default function AssistantPage({ user, onAsk, error }: Props) {
             placeholder="Ask a question about your medication..."
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault()
+                void submit(question)
+              }
+            }}
             multiline
             maxRows={4}
             fullWidth
